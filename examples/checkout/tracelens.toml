@@ -1,0 +1,7 @@
+mode = "detailed"
+watch = ["cart.items", "receipt.items"]
+contracts = ["watch", "checkpoint", "tests", "exit"]
+test = "::test_checkout_preserves_receipt"
+timeout = 20
+max_events = 5000
+redact = ["*password*", "*secret*", "*token*", "*api_key*"]

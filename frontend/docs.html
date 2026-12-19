@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/tracelens.ico" />
+    <title>TraceLens API</title>
+  </head>
+  <body>
+    <div id="swagger-ui"></div>
+    <script type="module">
+      import SwaggerUI from "swagger-ui";
+      import "swagger-ui/dist/swagger-ui.css";
+      SwaggerUI({
+        dom_id: "#swagger-ui",
+        url: "/openapi.json",
+        validatorUrl: null,
+        deepLinking: true,
+        showExtensions: true,
+      });
+    </script>
+  </body>
+</html>

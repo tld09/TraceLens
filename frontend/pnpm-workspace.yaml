@@ -1,0 +1,14 @@
+allowBuilds:
+  esbuild: true
+  # The browser bundles use no native tree-sitter bindings or install-time telemetry.
+  '@scarf/scarf': false
+  '@tree-sitter-grammars/tree-sitter-yaml': false
+  core-js-pure: false
+  tree-sitter-json: false
+  tree-sitter: false
+overrides:
+  monaco-editor>dompurify: 3.5.1
+  swagger-ui>dompurify: 3.5.1
+  # Swagger's core bundle calls createRoot on react-dom, supported in React 18.
+  swagger-ui>react: 18.3.1
+  swagger-ui>react-dom: 18.3.1
