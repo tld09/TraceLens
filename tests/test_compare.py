@@ -52,6 +52,7 @@ def test_alias(tmp_path):
     a, b, cfg = checkout(tmp_path, "detailed")
     result = diagnose(compare(a, b, cfg))
     assert result["category"] == "mutable aliasing"
+    assert result["explanation"].startswith("Length of receipt.items changed from 2 to 0.")
     assert result["evidence"][0]["event"] < result["event"]
     changes = [
         (e.previous, d)

@@ -2,9 +2,21 @@
 
 **Find where two Python runs first disagree.** TraceLens records a script or pytest case twice, lines up the executions, and lets you step backward through the values and object references that led to a regression.
 
-[Try it](#try-it) · [User guide](docs/guide.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](docs/guide.md#verify-and-benchmark) · [CI runs](https://github.com/tld09/TraceLens/actions/workflows/test.yml)
+[Try it](#try-it) · [Case study](docs/more-itertools-1336.md) · [User guide](docs/guide.md) · [Architecture](ARCHITECTURE.md) · [Benchmarks](docs/guide.md#verify-and-benchmark) · [CI runs](https://github.com/tld09/TraceLens/actions/workflows/test.yml)
+
+## Explain it like I'm five
+
+Imagine two people baking a cake from almost identical recipes. One cake rises perfectly. The other comes out flat. Looking at the finished cakes, can you tell which step went wrong?
+
+Now imagine watching both bakers side by side. You rewind until you see one reach for the baking powder while the other skips straight to mixing.
+
+**TraceLens is a flight recorder for Python programs.** It records two runs so you can rewind, compare what happened at each step and look for the decision that explains the different results.
+
+Take an online store where emptying your cart also erases your receipt. TraceLens lets you look back at the moment the receipt was created. That's when you can see that the cart and the receipt share the same shopping list. Clearing one empties both.
 
 ![TraceLens compares checkout implementations side by side, highlighting the missing copy, the changed receipt, and the first divergence on the timeline](docs/images/checkout.png)
+
+**[How did an empty list turn into `[None]`?](docs/more-itertools-1336.md)** Replay a real bug in `more-itertools` 11.1.0. Follow one unexpected value back to its source, then verify the upstream fix against 886 tests.
 
 ## Why did clearing the cart erase the receipt?
 

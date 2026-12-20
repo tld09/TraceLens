@@ -117,7 +117,7 @@ def diagnose(rows: Iterable[Data]) -> Data:
         )
         if problem["kind"] == "size":
             result["explanation"] = (
-                f"{path} contains {problem['after']} entries in the candidate and {problem['before']} in the baseline."
+                f"Length of {path} changed from {problem['before']} to {problem['after']}."
             )
         if row.get("statement"):
             result["statement"] = row["statement"]
